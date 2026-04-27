@@ -88,15 +88,6 @@ def prints_exc(
 
     def decorator(func):
         @wraps(func)
-        def wrapper(*args, **kwargs):
-            with printing_exc(
-                reraise=True,
-                file_=file_,
-                skip_cur_frame=True,
-                fmt=fmt,
-            ):
-                return func(*args, **kwargs)
-
-        return wrapper
+        pass
 
     return decorator

@@ -21,7 +21,7 @@ def supports_ansi(file_: TextIO) -> bool:
 
 
 def to_ansi(str_: str) -> str:
-    return f'\033[{str_}m' if str_ else ''
+    pass
 
 
 class ColorScheme:

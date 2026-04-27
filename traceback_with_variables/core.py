@@ -306,29 +306,15 @@ def _to_cropped_str(
 
 
 def _to_patterns(patterns: Patterns) -> List['re.Pattern']:
-    p_strs: List[str] = [patterns] if isinstance(patterns, str) else (patterns or [])
-
-    return [re.compile(p) for p in p_strs]
+    pass
 
 
 def _should_print(name: str, type_: Type, file: str, is_global: bool, item: VarFilterItem) -> bool:
-    if isinstance(item, str):
-        return bool(re.search(item, name))
-
-    elif isinstance(item, type):
-        return issubclass(item, type_)
-
-    return item(name, type_, file, is_global)
+    pass
 
 
 def _var_filter_to_should_print(filter_: VarFilter) -> ShouldPrint:
-    def should_print(name: str, type_: Type, file: str, is_global: bool) -> bool:
-        return any(
-            _should_print(name, type_, file, is_global, item)
-            for item in (filter_ if isinstance(filter_, list) else [filter_])
-        )
-
-    return should_print
+    pass
 
 
 default_format = Format(custom_var_printers=[
